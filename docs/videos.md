@@ -101,3 +101,27 @@ The Inspector lists and calls `harbor.opening_hours` on the new `/mcp/harbor` en
 After 30 calls in a minute the server answers 429. Each handled call is written to the audit log with user, method, status and trace id.
 
 [![Rate limit and audit log](https://raw.githubusercontent.com/elcreator/videoassets/main/evo-mcp/20-rate-limit-audit-log.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/evo-mcp/20-rate-limit-audit-log.mp4)
+
+## On a real shop
+
+The [evo-shop-demo](https://github.com/elcreator/evo-shop-demo) stand runs eMCP in a small shop next to the other Evolution CMS commerce packages. Its full gallery is in [the stand's docs/videos.md](https://github.com/elcreator/evo-shop-demo/blob/main/docs/videos.md).
+
+### The stack's tools
+The shop manager's token: 78 tools of aFina, aDolibarr, aVoucher and the stack, the same actions as the module.
+
+[![MCP tools](https://raw.githubusercontent.com/elcreator/videoassets/main/evo-shop-demo/26-mcp-tools-list.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/evo-shop-demo/26-mcp-tools-list.mp4)
+
+### The manager's token cannot write
+A write tool with the shop manager's token: HTTP 403 `scope_denied`, nothing changed.
+
+[![Write denied](https://raw.githubusercontent.com/elcreator/videoassets/main/evo-shop-demo/32-mcp-manager-write-denied.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/evo-shop-demo/32-mcp-manager-write-denied.mp4)
+
+### No secrets for agents
+Even the admin agent sees `has_credentials: true`, never the keys.
+
+[![No secrets](https://raw.githubusercontent.com/elcreator/videoassets/main/evo-shop-demo/35-mcp-no-secrets.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/evo-shop-demo/35-mcp-no-secrets.mp4)
+
+### Destructive tools need their own scope
+The admin token calls a destructive tool: refused, it lacks `mcp:destructive`.
+
+[![Destructive gate](https://raw.githubusercontent.com/elcreator/videoassets/main/evo-shop-demo/36-mcp-destructive-gate.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/evo-shop-demo/36-mcp-destructive-gate.mp4)
